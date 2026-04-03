@@ -1,624 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" href="./static/flav3.png" type="image/png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aleksei Rozanov</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" href="./static/flav3.png" type="image/png">
   <style>
     :root {
-      --primary-color: #282e34;
-      --secondary-color: #68f;
-      --text-color: #fff;
-      --light-bg: #383f4a;
-      --dark-bg: #1c1f26;
-      --sidebar-width: 280px;
-      --transition-speed: 0.3s;
-      --heading-font: 'Inter', sans-serif;
-      --body-font: 'Public Sans', sans-serif;
-
+      --fg: #141414;
+      --muted: #5a5a5a;
+      --link: #1d4ed8;
+      --link-hover: #1e40af;
+      --line: #e8e8e8;
+      --bg: #fafafa;
+      --max: 38rem;
     }
-    
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body, html {
-      font-family: var(--body-font);
-      line-height: 1.6;
-      color: var(--text-color);
-      scroll-behavior: smooth;
-      background-color: var(--dark-bg);
     }
 
-    h1, h2, h3, h4, h5, h6 {
-      font-family: var(--heading-font);
+    html {
+      scroll-behavior: smooth;
     }
-    
-    .container {
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--fg);
+      background: var(--bg);
+      padding: 2.5rem 1.5rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.75rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .identity {
       display: flex;
-      min-height: 100vh;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
     }
-    
-    .sidebar {
-      width: var(--sidebar-width);
-      background-color: var(--primary-color);
-      color: white;
-      position: fixed;
-      height: 100vh;
-      overflow-y: auto;
-      transition: transform var(--transition-speed);
-      z-index: 1000;
-    }
-    
-    .sidebar-header {
-      padding: 2rem 1.5rem;
-      text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .sidebar-header img {
-      width: 120px;
-      height: 120px;
+
+    .identity img {
+      width: 6.75rem;
+      height: 6.75rem;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--secondary-color);
-      margin-bottom: 1rem;
+      flex-shrink: 0;
     }
-    
-    .sidebar-header h1 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
-    
-    .sidebar-header p {
-      font-size: 0.9rem;
-      opacity: 0.8;
+
+    .role {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
     }
-    
-    .sidebar-contact {
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .lede {
+      margin-top: 1rem;
+      max-width: 36rem;
     }
-    
-    .sidebar-contact a {
-      display: block;
-      color: var(--text-color);
-      text-decoration: none;
-      margin-bottom: 0.5rem;
-      transition: color var(--transition-speed);
+
+    .lede + .lede {
+      margin-top: 0.85rem;
     }
-    
-    .sidebar-contact a:hover {
-      color: var(--secondary-color);
-    }
-    
-    .sidebar-contact i {
-      width: 20px;
-      margin-right: 0.5rem;
-      text-align: center;
-    }
-    
-    .nav-links {
-      padding: 1rem 0;
-    }
-    
-    .nav-link {
-      display: block;
-      padding: 0.8rem 1.5rem;
-      color: white;
-      text-decoration: none;
-      transition: background-color var(--transition-speed);
-      font-size: 1rem;
-    }
-    
-    .nav-link:hover, .nav-link.active {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-left: 3px solid var(--secondary-color);
-    }
-    
-    .nav-link i {
-      margin-right: 0.8rem;
-      width: 20px;
-      text-align: center;
-    }
-    
-    .social-links {
-      display: flex;
-      justify-content: center;
-      padding: 1rem;
-      gap: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .social-link {
-      color: white;
-      font-size: 1.2rem;
-      transition: color var(--transition-speed);
-    }
-    
-    .social-link:hover {
-      color: var(--secondary-color);
-    }
-    
-    .content {
-      flex: 1;
-      margin-left: var(--sidebar-width);
-      padding: 2rem;
-      max-width: 100%;
-      background-color: var(--dark-bg);
-    }
-    
-    .section {
-      padding: 2rem 0;
-      max-width: 1200px; /* Increased from 800px */
-      margin: 0 auto;
-      display: none;
-      text-align: justify;
-      text-justify: inter-word;
-    }
-    
-    .section.active {
-      display: block;
-      animation: fadeIn 0.5s;
-    }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    
-    .section-title {
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-      color: var(--secondary-color);
-      border-bottom: 2px solid var(--secondary-color);
-      padding-bottom: 0.5rem;
-      display: inline-block;
-    }
-    
-    .blog-post {
-      margin-bottom: 3rem;
-      background: var(--primary-color);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-      transition: transform var(--transition-speed);
-    }
-    
-    .blog-post:hover {
-      transform: translateY(-5px);
-    }
-    
-    .blog-post-image {
-      height: 200px;
-      overflow: hidden;
-    }
-    
-    .blog-post-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform var(--transition-speed);
-    }
-    
-    .blog-post:hover .blog-post-image img {
-      transform: scale(1.05);
-    }
-    
-    .blog-post-content {
-      padding: 1.5rem;
-    }
-    
-    .blog-post-title {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: var(--text-color);
-    }
-    
-    .blog-post-meta {
-      display: flex;
-      align-items: center;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-      color: #999;
-    }
-    
-    .blog-post-meta span {
-      margin-right: 1rem;
-      display: flex;
-      align-items: center;
-    }
-    
-    .blog-post-meta i {
-      margin-right: 0.3rem;
-    }
-    
-    .blog-post-excerpt {
-      margin-bottom: 1rem;
-      line-height: 1.6;
-    }
-    
-    .read-more {
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      background-color: var(--secondary-color);
-      color: white;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: background-color var(--transition-speed);
-    }
-    
-    .read-more:hover {
-      background-color: #5577dd;
-    }
-    
-    .about-content {
+
+    nav.top {
+      margin-top: 1.25rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 2rem;
+      gap: 0.35rem 1rem;
+      font-size: 0.9rem;
     }
-    
-    .about-text {
-      flex: 2; /* Increased from 1 to take more space */
-      min-width: 300px;
-    }
-    
-    .about-image {
-      flex: 1;
-      min-width: 300px;
-      max-width: 400px;
-    }
-    
-    .about-image img {
-      width: 100%;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    }
-    
-    .interests-list, .affiliations-list, .education-list, .publications-list {
-      list-style-type: none;
-      margin-bottom: 1.5rem;
-    }
-    
-    .interests-list li, .affiliations-list li, .education-list li {
-      margin-bottom: 0.5rem;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-    
-    .interests-list li:before, .affiliations-list li:before, .education-list li:before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--secondary-color);
-    }
-    
-    .publication-item {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #444;
-    }
-    
-    .publication-item:last-child {
-      border-bottom: none;
-    }
-    
-    .publication-title {
-      font-weight: bold;
-      margin-bottom: 0.5rem;
-    }
-    
-    .publication-authors {
-      font-style: italic;
-      margin-bottom: 0.5rem;
-    }
-    
-    .publication-journal {
-      margin-bottom: 0.5rem;
-    }
-    
-    .publication-link {
-      display: inline-block;
-      color: var(--secondary-color);
+
+    nav.top a {
+      color: var(--link);
       text-decoration: none;
     }
-    
-    .publication-link:hover {
+
+    nav.top a:hover {
+      color: var(--link-hover);
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    
-    .mobile-nav-toggle {
-      display: none;
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      z-index: 1001;
-      background: var(--primary-color);
-      color: white;
-      border: none;
-      width: 40px;
-      height: 40px;
+
+    nav.top span.sep {
+      color: var(--line);
+      user-select: none;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .list-tight li {
+      position: relative;
+      padding-left: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .list-tight li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      cursor: pointer;
+      background: var(--muted);
+      opacity: 0.45;
     }
-    
-    @media (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
-      }
-      
-      .sidebar.active {
-        transform: translateX(0);
-      }
-      
-      .content {
-        margin-left: 0;
-      }
-      
-      .mobile-nav-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+
+    .jobs li {
+      margin-bottom: 1.1rem;
     }
-    
-    footer {
-      text-align: center;
-      padding: 2rem;
-      background-color: var(--ligth-color);
-      color: white;
-      margin-top: 2rem;
+
+    .jobs .when {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
     }
-    
-    /* View counter styles */
-    .view-counter {
-      display: flex;
-      align-items: center;
-      color: #999;
+
+    .jobs .job-sub {
       font-size: 0.9rem;
-      margin-left: auto;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      line-height: 1.5;
     }
-    
-    .view-counter i {
-      margin-right: 0.5rem;
+
+    .pubs li {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pubs li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .pubs .title {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .pubs .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .pubs a {
+      font-size: 0.9rem;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .pubs a:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.75rem 1.15rem 2.5rem;
+      }
+
+      .identity {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav.top span.sep {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <button class="mobile-nav-toggle" id="mobileNavToggle">
-    <i class="fas fa-bars"></i>
-  </button>
-  
-  <div class="container">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <img src="./static/img1.jpg" alt="Aleksei Rozanov">
-        <h1>Aleksei Rozanov</h1>
-        <p>PhD Student at UMN</p>
+  <div class="wrap">
+    <header>
+      <div class="identity">
+        <img src="./static/img1.jpg" alt="">
+        <div>
+          <h1>Aleksei Rozanov</h1>
+          <p class="role">PhD student, Computer Science · University of Minnesota</p>
+        </div>
       </div>
-      
-      <div class="sidebar-contact">
-        <a href="mailto:rozan012@umn.edu"><i class="fas fa-envelope"></i> rozan012@umn.edu</a>
-        <a href="https://drive.google.com/file/d/1ozbM8F7RF5ALzArybRMXZQZbSZDoLMeK/view?usp=sharing" class="cv-link"><i class="fas fa-file-alt"></i>CV</a>
-      </div>
-      
-      <nav class="nav-links">
-        <a href="#home" class="nav-link active" data-section="home">
-          <i class="fas fa-home"></i> Home
-        </a>
-        <a href="#blog" class="nav-link" data-section="blog">
-          <i class="fas fa-blog"></i> Blog
-        </a>
-        <a href="#publications" class="nav-link" data-section="publications">
-          <i class="fas fa-book"></i> Publications
-        </a>
+      <p class="lede">
+        I'm a PhD student in Computer Science at the University of Minnesota, advised by
+        <a href="https://www-users.cse.umn.edu/~kumar001/">Prof. Vipin Kumar</a>.
+        I work on self-supervised learning, transfer learning, and spatiotemporal modeling
+        for problems where supervision is sparse or expensive to obtain.
+      </p>
+      <p class="lede">
+        Currently I'm developing causal pretext tasks for multivariate
+      spatiotemporal data and exploring Prior-Fitted Networks for black-box
+      optimization in physical systems. More broadly, I'm interested in AI
+      for weather and climate, energy systems, and sim-to-real transfer.
+      </p>
+      <nav class="top" aria-label="Contact and profiles">
+        <a href="mailto:rozan012@umn.edu">Email</a><span class="sep">·</span>
+        <a href="https://drive.google.com/file/d/1ozbM8F7RF5ALzArybRMXZQZbSZDoLMeK/view?usp=sharing">CV</a><span class="sep">·</span>
+        <a href="https://github.com/alexxxroz">GitHub</a><span class="sep">·</span>
+        <a href="https://scholar.google.com/citations?user=DyM0AjAAAAAJ&amp;hl=en">Scholar</a><span class="sep">·</span>
+        <a href="https://www.linkedin.com/in/alexxxroz/">LinkedIn</a><span class="sep">·</span>
+        <a href="https://medium.com/@alexroz">Medium</a>
       </nav>
-      
-      <div class="social-links">
-        <a href="https://medium.com/@alexroz" class="social-link" target="_blank">
-          <i class="fab fa-medium"></i>
-        </a>
-        <a href="https://github.com/alexxxroz" class="social-link" target="_blank">
-          <i class="fab fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/alexxxroz/" class="social-link" target="_blank">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="https://scholar.google.com/citations?user=DyM0AjAAAAAJ&hl=en" class="social-link" target="_blank">
-          <i class="fas fa-graduation-cap"></i>
-        </a>
-      </div>
-    </aside>
-    
-    <main class="content">
-      <section id="home" class="section active">
-        <h2 class="section-title">Researcher. Developer. Activator.</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p>I'm a PhD student in Computer Science at the University of Minnesota advised by Dr. Vipin Kumar. My research is focused on application of machine learning to Earth science problems, with a particular emphasis on remote sensing imagery.</p>
-            <p>Currently, I'm working on the problem of spatial upscaling to estimate global carbon and energy fluxes in terrestrial ecosystems.</p>
-            
-            <h3 style="margin-top: 2rem; color: var(--secondary-color);">My broader interests include:</h3>
-            <ul class="interests-list">
-              <li>Machine Learning & AI</li>
-              <li>Upscaling/Downscaling</li>
-              <li>Multi/Hyperspectral Remote Sensing Imagery</li>
-              <li>Knowledge-Guided Machine Learning (KGML)</li>
-              <li>Big Geospatial Datasets</li>
-              <li>Super-resolution</li>
-            </ul>
-            
-            <h3 style="margin-top: 2rem; color: var(--secondary-color);">Affiliations:</h3>
-            <ul class="affiliations-list">
-              <li><strong>Research Assistant</strong>, 05.2025-present, Data Mining Lab, Department of Computer Science and Engineering, University of Minnesota</li>
-              <li><strong>Research Assistant</strong>, 08.2024-present, Real-time GeoInformation Systems Lab, University of Minnesota</li>
-              <li><strong>Private Consultant</strong>, 11.2023-08.2024, Online</li>
-              <li><strong>Research Assistant</strong>, 05.2021-08.2024, Climate and Environmental Physics Lab, Ural Federal University</li>
-              <li><strong>Teaching Assistant</strong>, 07.2023 and 07.2024, Climatematch Academy, Online</li>
-            </ul>
-            
-            <h3 style="margin-top: 2rem; color: var(--secondary-color);">Education:</h3>
-            <ul class="education-list">
-              <li><strong>Ph.D. Computer Science</strong>, 2025-present, University of Minnesota, MN, USA</li>
-              <li><strong>M.S. GIS</strong>, 2024-2025 (expected), University of Minnesota, MN, USA</li>
-              <li><strong>M.S. Big Data and Machine Learning</strong>, 2022-2024, ITMO University, Saint Petersburg, Russia</li>
-              <li><strong>B.S. Hydrometeorology</strong>, 2018-2022, Ural Federal University, Yekaterinburg, Russia</li>
-            </ul>
-          </div>
-          <div class="about-image">
-            <img src="./static/img2.jpg" alt="Aleksei Rozanov">
-          </div>
-        </div>
-      </section>
-      
-      <section id="blog" class="section">
-        <h2 class="section-title">Blog</h2>
-        
-        <div class="blog-post">
-          <div class="blog-post-image">
-            <img src="./blog/regression_trees/img1.png" alt="Regression Trees">
-          </div>
-          <div class="blog-post-content">
-            <h3 class="blog-post-title">Regression Trees Explained: The Most Intuitive Introduction</h3>
-            <div class="blog-post-meta">
-              <span><i class="far fa-calendar"></i> May 27, 2025</span>
-              <div class="view-counter">
-                <i class="far fa-eye"></i> <span id="viewCount-regression-trees">0</span> views
-              </div>
-            </div>
-            <a href="./blog/regression-trees-explained.html" class="read-more">Read More</a>
-          </div>
-        </div>
-        
-        <div class="blog-post">
-          <div class="blog-post-image">
-            <img src="./blog/kmeans/img1.png" alt="Semantic Segmentation">
-          </div>
-          <div class="blog-post-content">
-            <h3 class="blog-post-title">Semantic Segmentation of Remote Sensing Imagery using k-Means</h3>
-            <div class="blog-post-meta">
-              <span><i class="far fa-calendar"></i> Mar 14, 2024</span>
-            </div>
-            </p>
-            <a href="https://medium.com/data-science/semantic-segmentation-of-remote-sensing-imagery-using-k-means-e4c165d9218e" class="read-more" target="_blank">Read on Medium</a>
-          </div>
-        </div>
-        
-        <div style="text-align: center; margin-top: 2rem;">
-          <a href="https://medium.com/@alexroz" class="read-more" target="_blank" style="padding: 0.8rem 1.5rem;">
-            Read on Medium <i class="fas fa-external-link-alt" style="margin-left: 0.5rem;"></i>
-          </a>
-        </div>
-      </section>
-      
-      <section id="publications" class="section">
-        <h2 class="section-title">Publications</h2>
-        
-        <div class="publications-list">
-          <div class="publication-item">
-            <div class="publication-title">NorthFlux: Upscaling carbon fluxes in the northern hemisphere using an ensemble of regression machine learning models</div>
-            <div class="publication-authors"><b>Rozanov, A.</b>, Gribanov K., Dyukarev E., and Zakharov V.</div>
-            <div class="publication-journal">[under review]</div>
-          </div>
+    </header>
 
-          <div class="publication-item">
-            <div class="publication-title"> All-Weather Drone Vision: Passive SWIR Imaging in Fog and Rain</div>
-            <div class="publication-authors">Bessonov, A., <b>Rozanov, A.</b>, White, R., Suwito, G., Medina-Salazar, I., Lutfullin, M., Gusev, D., Shikov, I. </div>
-            <div class="publication-journal">Drones (2025), 9(8), 553</div>
-            <a href="https://www.mdpi.com/2504-446X/9/8/553" class="publication-link">Read Paper</a>
-          </div>
-          
-          <div class="publication-item">
-            <div class="publication-title">Estimates of Carbon Dioxide Flux into the Forest Ecosystem Based on Results of Ground-Based Hyperspectral Sounding of the Atmosphere and an Artificial Neural Network Model</div>
-            <div class="publication-authors"><b>Rozanov, A.</b>, Zadvornykh I., Gribanov K., and Zakharov V.</div>
-            <div class="publication-journal">Atmospheric and Oceanic Optics 37.2 (2024): 199-204</div>
-            <a href="https://link.springer.com/article/10.1134/S1024856024700246" class="publication-link">Read Paper</a>
-          </div>
-          
-          <div class="publication-item">
-            <div class="publication-title">A neural network model for estimating carbon fluxes in forest ecosystems from remote sensing data</div>
-            <div class="publication-authors"><b>Rozanov, A.</b>, and Gribanov, K.</div>
-            <div class="publication-journal">Atmospheric and Oceanic Optics 36.4 (2023): 323-328</div>
-            <a href="https://link.springer.com/article/10.1134/S1024856023040152" class="publication-link">Read Paper</a>
-          </div>
-        </div>
+    <main>
+      <section id="interests" aria-labelledby="interests-h">
+        <h2 id="interests-h">Interests</h2>
+        <ul class="list-tight">
+          <li>Self-supervised representation learning, transfer learning, and domain adaptation</li>
+          <li>Spatio-temporal and sequential modeling</li>
+          <li>Foundation models for heterogeneous observational data</li>
+          <li>Bayesian optimization</li>
+        </ul>
       </section>
-      
-      <footer>
-        <p>&copy; 2025 Aleksei Rozanov. All rights reserved.</p>
-      </footer>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h">Experience</h2>
+        <ul class="jobs">
+          <li>
+            <strong>Research assistant</strong>, Data Mining Lab, Department of Computer Science and Engineering, University of Minnesota
+            <span class="when">Minneapolis, MN · May 2025 – present</span>
+            <p class="job-sub">Knowledge-guided deep learning for spatio-temporal modeling in zero- and few-shot settings; global gridded data products from multi-source spatial data; large-scale dataset pipelines, evaluation, and sensitivity analysis.</p>
+          </li>
+          <li>
+            <strong>Research assistant</strong>, Real-time GeoInformation Systems (GEMS Informatics), University of Minnesota
+            <span class="when">Saint Paul, MN · Aug 2024 – Aug 2025</span>
+            <p class="job-sub">Satellite data acquisition and processing tooling, interactive environmental visualization on the web, ML for agriculture, analysis of real-time environmental sensor data.</p>
+          </li>
+          <li>
+            <strong>Freelancer</strong>, Geo Data Science Consulting, UpWork
+            <span class="when">Remote · Nov 2023 – Aug 2024</span>
+            <p class="job-sub">End-to-end ML for time series, remote sensing detection, and regression; deforestation monitoring stack (Flask, SQL, Google Earth Engine) on Google Cloud; dataset work for LLM benchmarking.</p>
+          </li>
+          <li>
+            <strong>Research assistant</strong>, Climate and Environmental Physics Laboratory, Ural Federal University
+            <span class="when">Yekaterinburg, Russia · May 2021 – Aug 2024</span>
+            <p class="job-sub">Carbon flux estimation with remote sensing, meteorology, and neural networks; publications and conference talks.</p>
+          </li>
+          <li>
+            <strong>Project teaching assistant</strong>, Climatematch Academy · Computational Tools for Climate Science
+            <span class="when">Remote · Jul 2023, Jul 2024</span>
+            <p class="job-sub">Trained students to create Python-based climate data workflows (xarray, pandas, matplotlib).</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="education" aria-labelledby="edu-h">
+        <h2 id="edu-h">Education</h2>
+        <ul class="list-tight">
+          <li><strong>Ph.D.</strong> Computer Science · University of Minnesota · Minneapolis, MN · 2025 – 2028 (expected)</li>
+          <li><strong>M.S.</strong> Geographic Information Science (MGIS) · University of Minnesota · Minneapolis, MN · 2024 – 2025</li>
+          <li><strong>M.S.</strong> Big Data and Machine Learning · ITMO University · St. Petersburg, Russia · 2022 – 2024</li>
+          <li><strong>B.S.</strong> Hydrometeorology · Ural Federal University · Yekaterinburg, Russia · 2018 – 2022</li>
+        </ul>
+      </section>
+
+      <section id="publications" aria-labelledby="pub-h">
+        <h2 id="pub-h">Publications</h2>
+        <ul class="pubs">
+          <li>
+            <div class="title">CarbonBench: A Global Benchmark for Upscaling of Carbon Fluxes Using Zero-Shot Learning</div>
+            <div class="meta"><strong>Rozanov, A.</strong>, Renganathan, A., Zhang, Y., &amp; Kumar, V. · ACM SIGKDD (under review, 2026)</div>
+            <a href="https://arxiv.org/abs/2603.09868">arXiv</a>
+          </li>
+          <li>
+            <div class="title">Task Aware Modulation using Representation Learning for Upscaling of Terrestrial Carbon Fluxes</div>
+            <div class="meta"><strong>Rozanov, A.</strong>, Renganathan, A., &amp; Kumar, V. · AAAI 2026 Bridge Program on Knowledge-Guided Machine Learning</div>
+            <a href="https://arxiv.org/abs/2603.09974">arXiv</a>
+          </li>
+          <li>
+            <div class="title">Knowledge-Guided Machine Learning Models to Upscale Evapotranspiration in the US Midwest</div>
+            <div class="meta"><strong>Rozanov, A.</strong>, Subedi, S., Sharma, V., &amp; Runck, B. C. · arXiv preprint · 2025</div>
+            <a href="https://arxiv.org/abs/2510.11505">arXiv</a>
+          </li>
+          <li>
+            <div class="title">All-Weather Drone Vision: Passive SWIR Imaging in Fog and Rain</div>
+            <div class="meta">Bessonov, A., <strong>Rozanov, A.</strong>, et al. · <em>Drones</em> (2025), 9(8), 553</div>
+            <a href="https://www.mdpi.com/2504-446X/9/8/553">Paper</a>
+          </li>
+          <li>
+            <div class="title">Estimates of Carbon Dioxide Flux into the Forest Ecosystem Based on Results of Ground-Based Hyperspectral Sounding of the Atmosphere and an Artificial Neural Network Model</div>
+            <div class="meta"><strong>Rozanov, A. P.</strong>, et al. · <em>Atmospheric and Oceanic Optics</em> (2024), 37(2), 199–204</div>
+            <a href="https://link.springer.com/article/10.1134/S1024856024700246">Paper</a>
+          </li>
+          <li>
+            <div class="title">A Neural Network Model for Estimating Carbon Fluxes in Forest Ecosystems from Remote Sensing Data</div>
+            <div class="meta"><strong>Rozanov, A. P.</strong>, &amp; Gribanov, K. G. · <em>Atmospheric and Oceanic Optics</em> (2023), 36(4), 323–328</div>
+            <a href="https://link.springer.com/article/10.1134/S1024856023040152">Paper</a>
+          </li>
+        </ul>
+      </section>
     </main>
+
+    <footer>
+      © 2026 Aleksei Rozanov
+    </footer>
   </div>
-  
-  <script>
-    // Navigation functionality
-    document.addEventListener('DOMContentLoaded', function() {
-      const navLinks = document.querySelectorAll('.nav-link');
-      const sections = document.querySelectorAll('.section');
-      const mobileNavToggle = document.getElementById('mobileNavToggle');
-      const sidebar = document.getElementById('sidebar');
-      
-      // Mobile navigation toggle
-      mobileNavToggle.addEventListener('click', function() {
-        sidebar.classList.toggle('active');
-      });
-      
-      // Navigation click handler
-      navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          
-          // Update active link
-          navLinks.forEach(link => link.classList.remove('active'));
-          this.classList.add('active');
-          
-          // Show corresponding section
-          const targetSection = this.getAttribute('data-section');
-          sections.forEach(section => {
-            section.classList.remove('active');
-            if (section.id === targetSection) {
-              section.classList.add('active');
-            }
-          });
-          
-          // Close mobile menu if open
-          if (window.innerWidth <= 768) {
-            sidebar.classList.remove('active');
-          }
-          
-          // Update URL hash
-          window.location.hash = targetSection;
-        });
-      });
-      
-      // Handle URL hash on page load
-      const handleHash = () => {
-        const hash = window.location.hash.substring(1);
-        if (hash) {
-          const targetLink = document.querySelector(`.nav-link[data-section="${hash}"]`);
-          if (targetLink) {
-            targetLink.click();
-          }
-        }
-      };
-      
-      // Initial hash handling
-      handleHash();
-      
-      // Listen for hash changes
-      window.addEventListener('hashchange', handleHash);
-      
-      // Simple view counter simulation for blog posts on the home page
-      const viewCountElement = document.getElementById('viewCount-regression-trees');
-      if (viewCountElement) {
-        let count = localStorage.getItem('regression-trees-views') || 0;
-        viewCountElement.textContent = count;
-      }
-    });
-  </script>
 </body>
 </html>
